@@ -4,14 +4,15 @@ import asyncio
 import os
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any, Awaitable, Callable, Dict, Optional
+from typing import Any, Awaitable, Callable, Dict, Optional, cast
 
 from .api import NAME_SPACE, Api, NotSupportedError
 from .base import pyFlowLauncherObject
 from .command import Command
 from .icons import Icons
 from .jsonrpc import JsonRPCClient, JsonRPCV2Client
-from .models.json_rpc import MatchResult
+from .models.json_rpc import MatchResult, QueryPayload
+from .query import Query
 from .string_matcher import MatchData, string_matcher as _local_string_matcher
 
 
@@ -88,7 +89,12 @@ class FlowLauncherV1(Launcher):
     async def run(self, dispatch: Callable[[str, list], Awaitable[Any]]) -> None:
         request = self._client.receive()
         self._settings = request.get('settings', {})
-        result = await dispatch(request['method'], request.get('parameters', []))
+        params = request.get('parameters', [])
+        if request['method'] == 'query' and params and isinstance(params[0], str):
+            # V1 sends only the search text, so the Query carries no payload and
+            # its V2-only attributes raise NotSupportedError when accessed.
+            params = [Query(params[0])]
+        result = await dispatch(request['method'], params)
         if result:
             self._client.send(result)
 
@@ -155,7 +161,10 @@ class FlowLauncherV2(Launcher):
                     self._settings = params[1]
                 # Query.search excludes the action keyword; trimmedQuery/rawQuery
                 # include it, so they must never be used as the search string.
-                params = [params[0].get('search') or '']
+                # The Query str subclass keeps the rest of the payload available
+                # without breaking handlers that expect a plain string.
+                payload = cast(QueryPayload, params[0])
+                params = [Query(payload.get('search', ''), payload)]
             elif method != 'context_menu' and len(params) == 1 and isinstance(params[0], list):
                 # Actions: the host calls RPC.InvokeAsync(method, argument: Parameters),
                 # which wraps the whole Parameters list as one positional argument

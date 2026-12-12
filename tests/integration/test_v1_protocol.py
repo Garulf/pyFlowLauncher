@@ -11,7 +11,10 @@ import asyncio
 from typing import Any
 from unittest.mock import patch
 
+import pytest
+
 from pyflowlauncher import Plugin, Result
+from pyflowlauncher.api import NotSupportedError
 from pyflowlauncher.launcher import FlowLauncherV1
 
 
@@ -81,6 +84,27 @@ class TestV1Query:
 
         response = run(plugin, {'method': 'query', 'parameters': [''], 'settings': {}})
         assert response is None
+
+    def test_query_still_works_as_a_string(self):
+        plugin = Plugin(launcher=FlowLauncherV1())
+
+        @plugin.on_method
+        def query(q: str):
+            yield Result(title=q.upper())
+
+        response = run(plugin, {'method': 'query', 'parameters': ['abc'], 'settings': {}})
+        assert response['Result'][0]['Title'] == 'ABC'
+
+    def test_v2_only_query_attributes_raise(self):
+        """V1 has no query payload to expose, so reading one must raise."""
+        plugin = Plugin(launcher=FlowLauncherV1())
+
+        @plugin.on_method
+        def query(q: str):
+            return Result(title=q.action_keyword)
+
+        with pytest.raises(NotSupportedError):
+            run(plugin, {'method': 'query', 'parameters': ['abc'], 'settings': {}})
 
 
 class TestV1ReturnedCommands:

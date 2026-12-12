@@ -32,3 +32,15 @@ class MatchResult(TypedDict, total=False):
     rawScore: int
     matchData: List[int]
     searchPrecision: int
+
+
+class QueryPayload(TypedDict, total=False):
+    """Query data the V2 host sends with each search (camelCase keys from StreamJsonRpc)."""
+    search: str
+    rawQuery: str
+    trimmedQuery: str
+    originalQuery: str
+    actionKeyword: str
+    isReQuery: bool
+    isHomeQuery: bool
+    searchTerms: List[str]
