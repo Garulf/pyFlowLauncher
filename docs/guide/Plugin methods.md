@@ -9,25 +9,27 @@ You can register any function by using the `on_method` decorator or by using the
 Methods decorated with `@plugin.on_method` support several return styles — the framework normalizes all of them automatically:
 
 ```py
+from pyflowlauncher import Query
+
 # yield a single result
 @plugin.on_method
-def query(query: str):
+def query(query: Query):
     yield Result(title="Hello!")
 
 # yield multiple results
 @plugin.on_method
-def query(query: str):
+def query(query: Query):
     for item in data:
         yield Result(title=item)
 
 # return a list of results
 @plugin.on_method
-def query(query: str):
+def query(query: Query):
     return [Result(title="a"), Result(title="b")]
 
 # return a single result
 @plugin.on_method
-def query(query: str):
+def query(query: Query):
     return Result(title="Hello!")
 ```
 
