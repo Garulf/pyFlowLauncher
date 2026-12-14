@@ -148,6 +148,33 @@ class TestV2QueryFormat:
         ])
         assert received == ['']
 
+    def test_query_exposes_action_keyword(self):
+        """The V2 query payload carries the user's keyword, which the handler gets
+        as attributes on the search string."""
+        received = []
+        plugin = Plugin(launcher=FlowLauncherV2())
+
+        @plugin.on_method
+        def query(q: str):
+            received.append(q)
+            yield Result(title="ok")
+
+        run(plugin, [
+            {'id': 1, 'method': 'query',
+             'params': [{'search': 'foo', 'trimmedQuery': 'kj foo',
+                         'originalQuery': 'kj foo', 'actionKeyword': 'kj',
+                         'isReQuery': True, 'isHomeQuery': False,
+                         'searchTerms': ['foo']}, {}]},
+            {'id': 2, 'method': 'close', 'params': []},
+        ])
+        received_query = received[0]
+        assert isinstance(received_query, str)
+        assert received_query == 'foo'
+        assert received_query.action_keyword == 'kj'
+        assert received_query.trimmed_query == 'kj foo'
+        assert received_query.is_requery is True
+        assert received_query.search_terms == ['foo']
+
 
 class TestV2Lifecycle:
 

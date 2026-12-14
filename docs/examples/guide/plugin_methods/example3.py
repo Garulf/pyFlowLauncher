@@ -1,10 +1,10 @@
-from pyflowlauncher import Plugin, Result
+from pyflowlauncher import Plugin, Result, Query
 
 plugin = Plugin()
 
 
 @plugin.on_method
-def query(query: str):
+def query(query: Query):
     yield Result(
         title="This is a title!",
         subtitle="Right-click me for a context menu.",

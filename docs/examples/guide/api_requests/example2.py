@@ -1,4 +1,4 @@
-from pyflowlauncher import Plugin, Result, send_results, api
+from pyflowlauncher import Plugin, Result, Query, send_results, api
 from pyflowlauncher.models.json_rpc import JsonRPCResponse
 
 plugin = Plugin()
@@ -11,7 +11,7 @@ def example_method() -> JsonRPCResponse:
 
 
 @plugin.on_method
-def query(query: str) -> JsonRPCResponse:
+def query(query: Query) -> JsonRPCResponse:
     r = Result(
         title="This is a title!",
         subtitle="This is the subtitle!",

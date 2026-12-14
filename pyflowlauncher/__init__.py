@@ -4,6 +4,7 @@ from .plugin import Plugin
 from .result import Result, send_results
 from .method import Method
 from .command import Command
+from .query import Query
 from .response import handle_response
 from .launcher import FlowLauncherV1, FlowLauncherV2
 
@@ -17,6 +18,7 @@ __all__ = [
     "Result",
     "Method",
     "Command",
+    "Query",
     "handle_response",
     "FlowLauncherV1",
     "FlowLauncherV2",

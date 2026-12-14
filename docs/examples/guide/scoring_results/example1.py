@@ -1,11 +1,11 @@
-from pyflowlauncher import Plugin, Result
+from pyflowlauncher import Plugin, Result, Query
 from pyflowlauncher.utils import score_results
 
 plugin = Plugin()
 
 
 @plugin.on_method
-def query(query: str):
+def query(query: Query):
     results = [
         Result(
             title="This is a title!",
