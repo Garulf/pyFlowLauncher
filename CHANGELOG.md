@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.3.0](https://github.com/Garulf/pyFlowLauncher/compare/v1.2.2...v1.3.0) (2026-12-14)
+
+
+### Features
+
+* expose the full V2 query to handlers ([d7a20a3](https://github.com/Garulf/pyFlowLauncher/commit/d7a20a3786b03c5e9dea5c6e4d48c3f379a97d31))
+* expose the full V2 query to handlers ([6b29d05](https://github.com/Garulf/pyFlowLauncher/commit/6b29d0552934289f04ed2856c7b0595a980fb6f4))
+
+
+### Bug Fixes
+
+* rename recieve() to receive(), tidy up small logging/naming issues ([951a6de](https://github.com/Garulf/pyFlowLauncher/commit/951a6de0ad859193a319cdeac803c747f5b4392c))
+
+
+### Documentation
+
+* document the V2 query argument ([34a7b7a](https://github.com/Garulf/pyFlowLauncher/commit/34a7b7ac3b667fd6d5919c4d5958e742d79afeaf))
+* use Query in the examples ([e2f0e4c](https://github.com/Garulf/pyFlowLauncher/commit/e2f0e4c9ef4073d7ace991fe2f138fadd6dd051f))
+
 ## [1.2.2](https://github.com/Garulf/pyFlowLauncher/compare/v1.2.1...v1.2.2) (2026-10-09)
 
 
